@@ -1,0 +1,123 @@
+/* Налаштування Bootstrap 5 під дизайн-специфікацію ProGear */
+:root {
+    --bs-body-bg: #FFFFFF;
+    --bs-body-color: #000000;
+    --bs-secondary-color: #555759;
+    --bs-tertiary-bg: #FFFFFF;
+    --bs-tertiary-bg-rgb: 255, 255, 255;
+    --bs-primary: #B0D43D;
+    --bs-primary-rgb: 176, 212, 61;
+    --bs-body-font-family: 'Inter', sans-serif;
+    --bs-border-radius: 12px;
+}
+
+.container {
+    max-width: 1200px;
+}
+
+h1, h2, h3, .navbar-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: clamp(32px, 5vw, 48px);
+}
+
+h2 {
+    font-size: 32px;
+}
+
+/* Навігація */
+.navbar-brand:hover,
+.nav-link:hover,
+.nav-link:focus {
+    color: #B0D43D;
+}
+
+/* Головний банер */
+.hero-eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+}
+
+/* Акцентні кнопки */
+.btn-primary {
+    --bs-btn-color: #000000;
+    --bs-btn-bg: #B0D43D;
+    --bs-btn-border-color: #B0D43D;
+    --bs-btn-hover-color: #000000;
+    --bs-btn-hover-bg: #9ab935;
+    --bs-btn-hover-border-color: #9ab935;
+    --bs-btn-active-color: #000000;
+    --bs-btn-active-bg: #8cb42c;
+    --bs-btn-active-border-color: #8cb42c;
+    font-weight: 700;
+    border-radius: 24px;
+    transition: background-color 0.25s ease-out, transform 0.25s ease-out;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+}
+
+/* Картки товарів */
+.card {
+    border-color: #555759;
+    border-radius: 16px;
+}
+
+.card-img-wrapper {
+    height: 220px;
+}
+
+.card-img-wrapper img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Доставка */
+.delivery-date {
+    color: #8cb42c;
+}
+
+/* Послідовна поява елементів головного банера */
+#hero-banner .container > * {
+    animation: fade-up 0.6s ease-out backwards;
+}
+
+#hero-banner .container > :nth-child(1) {
+    animation-delay: 0s;
+}
+
+#hero-banner .container > :nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+#hero-banner .container > :nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+#hero-banner .container > :nth-child(4) {
+    animation-delay: 0.45s;
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
